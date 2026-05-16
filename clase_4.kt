@@ -53,8 +53,17 @@ fun main() {
         if(student.isActive) {
             println("la nota de ${student.name} es ${student.grade}")
         }
-        
     }
+    
+    val result = when (student.grade){
+        in 9..10 -> "Sobresaliente"
+        in 7..8 -> "Aprobado"
+        in 0..6 -> "Reprobado"
+        else -> "Nota invalida"
+    }
+    
+    println("${student.name}: $result")
+    
 }
 
 
