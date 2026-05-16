@@ -6,6 +6,15 @@ data class Student (
     val isActive: Boolean
 )
 
+fun getStudentResult(student: Student): String{
+    return when (student.grade){
+        in 9..10 -> "Sobresaliente"
+        in 7..8 -> "Aprobado"
+        in 0..6 -> "Reprobado"
+        else -> "Nota invalida"
+    }
+    
+}
 
 fun main() {
     
@@ -13,8 +22,8 @@ fun main() {
         id = 1,
         name = "Sebastian",
         email = "smcabreral@gmail.com",
-        grade = 4,
-        isActive = false
+        grade = 6,
+        isActive = true
     )
     println(student)
     if (student.isActive) {
@@ -51,18 +60,9 @@ fun main() {
     for (student in students) {
         // println("la nota de ${student.name} es ${student.grade}")
         if(student.isActive) {
-            println("la nota de ${student.name} es ${student.grade}")
+            println("la nota de ${student.name} es ${student.grade} - ${getStudentResult(student)}")
         }
     }
-    
-    val result = when (student.grade){
-        in 9..10 -> "Sobresaliente"
-        in 7..8 -> "Aprobado"
-        in 0..6 -> "Reprobado"
-        else -> "Nota invalida"
-    }
-    
-    println("${student.name}: $result")
     
 }
 
