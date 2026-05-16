@@ -29,6 +29,32 @@ fun main() {
         "Inactivo"
     }
     println("El estudiante ${student.name} esta $status")
+    
+    val student2 = Student(
+        id = 2,
+        name = "Juan",
+        email = "juan@gmail.com",
+        grade = 7,
+        isActive = true
+    )
+    
+    val student3 = Student(
+        id = 3,
+        name = "Lucas",
+        email = "lucas@gmail.com",
+        grade = 10,
+        isActive = true
+    )
+    
+    val students = listOf(student, student2, student3)
+    println(students)
+    for (student in students) {
+        // println("la nota de ${student.name} es ${student.grade}")
+        if(student.isActive) {
+            println("la nota de ${student.name} es ${student.grade}")
+        }
+        
+    }
 }
 
 
